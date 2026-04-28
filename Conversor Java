@@ -1,0 +1,134 @@
+import javax.swing.*;
+import java.awt.event.*;
+
+class ConversorTemperatura {
+    public double celsiusParaKelvin(double c) { return c + 273.15; }
+    public double kelvinParaCelsius(double k) { return k - 273.15; }
+    public double celsiusParaFahrenheit(double c) { return (c * 9/5) + 32; }
+    public double fahrenheitParaCelsius(double f) { return (f - 32) * 5/9; }
+    public double fahrenheitParaKelvin(double f) { return (f - 32) * 5/9 + 273.15; }
+    public double kelvinParaFahrenheit(double k) { return (k - 273.15) * 9/5 + 32; }
+}
+
+public class TelaConversor extends JFrame {
+
+    JTextField campoValor;
+    JComboBox<String> origem;
+    JComboBox<String> destino;
+    JButton botaoConverter;
+    JLabel resultado;
+    ConversorTemperatura conversor = new ConversorTemperatura();
+
+    public TelaConversor() {
+        setTitle("Conversor de Temperatura");
+        setSize(350, 250);
+        setLayout(null);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        JLabel texto = new JLabel("Digite o valor:");
+        texto.setBounds(30, 20, 100, 25);
+        add(texto);
+
+        campoValor = new JTextField();
+        campoValor.setBounds(120, 20, 150, 25);
+        add(campoValor);
+
+        origem = new JComboBox<>(new String[]{"Celsius", "Fahrenheit", "Kelvin"});
+        origem.setBounds(30, 60, 120, 25);
+        add(origem);
+
+        destino = new JComboBox<>(new String[]{"Celsius", "Fahrenheit", "Kelvin"});
+        destino.setBounds(170, 60, 120, 25);
+        add(destino);
+
+        botaoConverter = new JButton("Converter");
+        botaoConverter.setBounds(100, 110, 120, 30);
+        add(botaoConverter);
+
+        resultado = new JLabel("Resultado:");
+        resultado.setBounds(30, 160, 250, 25);
+        add(resultado);
+
+        botaoConverter.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    double valor = Double.parseDouble(campoValor.getText());
+                    String de = origem.getSelectedItem().toString();
+                    String para = destino.getSelectedItem().toString();
+                    double res = 0;
+
+                    if (de.equals("Celsius") && para.equals("Fahrenheit"))
+                        res = conversor.celsiusParaFahrenheit(valor);
+                    else if (de.equals("Celsius") && para.equals("Kelvin"))
+                        res = conversor.celsiusParaKelvin(valor);
+                    else if (de.equals("Fahrenheit") && para.equals("Celsius"))
+                        res = conversor.fahrenheitParaCelsius(valor);
+                    else if (de.equals("Fahrenheit") && para.equals("Kelvin"))
+                        res = conversor.fahrenheitParaKelvin(valor);
+                    else if (de.equals("Kelvin") && para.equals("Celsius"))
+                        res = conversor.kelvinParaCelsius(valor);
+                    else if (de.equals("Kelvin") && para.equals("Fahrenheit"))
+                        res = conversor.kelvinParaFahrenheit(valor);
+                    else
+                        res = valor;
+
+                    resultado.setText(String.format("Resultado: %.2f", res));
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Entrada Inválida");
+                }
+            }
+        });
+
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new TelaConversor();
+
+/ / Proximo bloco de comando
+
+public class Conversor {
+
+    public interface Convertetemperaturas {
+        double celsiusParaFahrenheit(double c);
+        double celsiusParaKelvin(double c);
+        double fahrenheitParaCelsius(double f);
+        double fahrenheitParaKelvin(double f);
+        double kelvinParaCelsius(double k);
+        double kelvinParaFahrenheit(double k);
+    }
+
+    public static class ConversorTemperatura implements Convertetemperaturas {
+
+        @Override
+        public double celsiusParaFahrenheit(double c) {
+            return (c * 9/5) + 32;
+        }
+
+        @Override
+        public double celsiusParaKelvin(double c) {
+            return c + 273.15;
+        }
+
+        @Override
+        public double fahrenheitParaCelsius(double f) {
+            return (f - 32) * 5/9;
+        }
+
+        @Override
+        public double fahrenheitParaKelvin(double f) {
+            return (f - 32) * 5/9 + 273.15;
+        }
+
+        @Override
+        public double kelvinParaCelsius(double k) {
+            return k - 273.15;
+        }
+
+        @Override
+        public double kelvinParaFahrenheit(double k) {
+            return (k - 273.15) * 9/5 + 32;
+        }
+    }
+}
